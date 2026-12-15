@@ -69,16 +69,6 @@
       "conteudo": "Na minha máquina funciona",
       "autoria": "Dev",
       "id": "P2CV5IN_1mI"
-    },
-    {
-      "conteudo": "Never Fade Away!",
-      "autoria": "Johnny Silverhand",
-      "id": "E8JqzqFZ8qs"
-    },
-    {
-      "conteudo": "O código da vida",
-      "autoria": "Mucho Loko-san",
-      "id": "5vY3duXzkOg"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

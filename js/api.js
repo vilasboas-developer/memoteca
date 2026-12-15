@@ -2,14 +2,14 @@ const api = {
   async buscarPensamentos() {
     try {
       const response = await fetch('http://localhost:3000/pensamentos')
-      if (!response.ok) throw new Error()
       return await response.json()
-    } catch {
-      throw new Error('Erro ao buscar pensamentos')
+    } catch (erro) {
+      alert('Erro ao buscar pensamentos')
+      throw erro
     }
   },
 
-  async salvarPensamentos(pensamento) {
+  async salvarPensamento(pensamento) {
     try {
       const response = await fetch('http://localhost:3000/pensamentos', {
         method: 'POST',
@@ -18,10 +18,45 @@ const api = {
         },
         body: JSON.stringify(pensamento)
       })
+    } catch (erro) {
+      alert('Erro ao salvar pensamento')
+      throw erro
+    }
+  },
 
-      if (!response.ok) throw new Error()
-    } catch {
-      throw new Error('Erro ao salvar pensamentos')
+  async buscarPensamentoPorId(id) {
+    try {
+      const response = await fetch(`http://localhost:3000/pensamentos/${id}`)
+      return await response.json()
+    } catch (erro) {
+      alert('Erro ao buscar pensamento por Id')
+      throw erro
+    }
+  },
+
+  async editarPensamento(pensamento) {
+    try {
+      await fetch(`http://localhost:3000/pensamentos/${pensamento.id}`, {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(pensamento)
+      })
+    } catch (erro) {
+      alert('Erro ao editar pensamento')
+      throw erro
+    }
+  },
+
+  async excluirPensamento(id) {
+    try {
+      await fetch(`http://localhost:3000/pensamentos/${id}`, {
+        method: 'DELETE'
+      })
+    } catch (erro) {
+      alert('Erro ao excluir um pensamento')
+      throw erro
     }
   }
 }

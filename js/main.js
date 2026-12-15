@@ -19,7 +19,9 @@ async function manipularSubmissaoFormulario(evento) {
   const autoria = document.getElementById('pensamento-autoria').value
 
   try {
-    await api.salvarPensamentos({ conteudo, autoria })
+    id
+      ? await api.editarPensamento({ id, conteudo, autoria })
+      : await api.salvarPensamento({ conteudo, autoria })
     ui.renderizerPensamentos()
   } catch (erro) {
     alert(erro)
