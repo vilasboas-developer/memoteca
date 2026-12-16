@@ -13,7 +13,7 @@ const api = {
 
   async salvarPensamento(pensamento) {
     try {
-      const response = await axios.post(`${URL_BASE}/pensamentos`, pensamento)
+      await axios.post(`${URL_BASE}/pensamentos`, pensamento)
     } catch (erro) {
       alert('Erro ao salvar pensamento')
       throw erro
