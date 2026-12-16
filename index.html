@@ -6,6 +6,10 @@
     <title>CRUD de Pensamentos</title>
     <link rel="stylesheet" href="css/styles.css" />
     <script type="module" src="./js/main.js" defer></script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/axios@1.6.7/dist/axios.min.js"
+      defer
+    ></script>
   </head>
   <body>
     <header>
@@ -55,6 +59,13 @@
       <span></span>
       <section id="lista-pensamentos-container">
         <h3>Meu Mural</h3>
+        <div id="mensagem-vazia" class="mensagem-vazia">
+          <img
+            src="assets/imagens/lista-vazia.png"
+            alt="Nenhum pensamento disponível"
+          />
+          <p>Nada por aqui ainda, que tal compartilhar alguma ideia?</p>
+        </div>
         <ul id="lista-pensamentos"></ul>
       </section>
     </main>
